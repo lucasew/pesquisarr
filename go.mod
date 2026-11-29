@@ -3,7 +3,7 @@ module github.com/lucasew/cf-torrent
 go 1.27.1
 
 require (
-	github.com/lewtec/lewkit v0.0.0-20261126183604-afe0a0bb5b5b
+	github.com/lewtec/lewkit v0.0.0-20261128145850-e1ad269e278a
 	github.com/lucasew/orvalho v0.0.0-20260920134237-d61ba6ce2eb5
 	github.com/stretchr/testify v1.12.1
 )
