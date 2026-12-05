@@ -2,7 +2,7 @@
 _.path = ["./node_modules/.bin"]
 
 [tools]
-node = "26.13.1"
+node = "26.14.0"
 
 [hooks.postinstall]
 script = "npm install"
