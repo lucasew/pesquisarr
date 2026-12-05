@@ -3,7 +3,7 @@ module github.com/lucasew/cf-torrent
 go 1.27.1
 
 require (
-	github.com/lewtec/lewkit v0.0.0-20261130004055-2f95f3ff1199
+	github.com/lewtec/lewkit v0.0.0-20261202162719-f7df706e0f44
 	github.com/lucasew/orvalho v0.0.0-20260920134237-d61ba6ce2eb5
 	github.com/stretchr/testify v1.12.1
 )
@@ -45,7 +45,7 @@ require (
 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba // indirect
 	golang.org/x/image v0.42.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
-	golang.org/x/term v0.47.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 )
