@@ -4,7 +4,7 @@ go 1.27.1
 
 require (
 	github.com/lewtec/lewkit v0.0.0-20261205213455-4524938a03de
-	github.com/lucasew/orvalho v0.0.0-20260920134237-d61ba6ce2eb5
+	github.com/lucasew/orvalho v0.0.0-20261209112038-f2087cac5df8
 	github.com/stretchr/testify v1.12.1
 )
 
@@ -22,8 +22,8 @@ require (
 	github.com/clipperhouse/displaywidth v0.11.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cyphar/filepath-securejoin v0.5.1 // indirect
-	github.com/dlclark/regexp2/v2 v2.2.1 // indirect
-	github.com/dop251/goja v0.0.0-20260701091749-b07b74453ea9 // indirect
+	github.com/dlclark/regexp2/v2 v2.11.0 // indirect
+	github.com/dop251/goja v0.0.0-20261203221755-2444fb574d84 // indirect
 	github.com/ebitengine/purego v0.11.0 // indirect
 	github.com/evanw/esbuild v0.28.2 // indirect
 	github.com/facebookincubator/go-belt v0.0.0-20250308011339-62fb7027b11f // indirect
