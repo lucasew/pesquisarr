@@ -1,4 +1,4 @@
-FROM node:lts-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS builder
+FROM node:lts-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS builder
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY project.inlang ./project.inlang
@@ -7,7 +7,7 @@ COPY . .
 ENV ASTRO_ADAPTER=node
 RUN npx astro telemetry disable && npm run build
 
-FROM node:lts-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+FROM node:lts-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
 RUN apk add curl
 WORKDIR /app
 COPY --from=builder /app/dist dist/
