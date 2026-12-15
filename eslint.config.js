@@ -18,7 +18,7 @@ export default [
 		}
 	},
 	{
-		files: ['**/*.svelte', '**/*.ts', '**/*.astro'],
+		files: ['**/*.svelte', '**/*.ts'],
 		languageOptions: {
 			parserOptions: {
 				parser: tseslint.parser
@@ -40,6 +40,7 @@ export default [
 			'build',
 			'dist',
 			'.astro',
+			'.cloudflare',
 			'src/lib/paraglide/',
 			'cmd/pesquisarr/embed',
 			'cmd/pesquisarr/worker'

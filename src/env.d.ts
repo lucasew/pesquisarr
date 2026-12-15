@@ -1,16 +1,19 @@
-/// <reference path="../.astro/types.d.ts" />
 /// <reference types="astro/client" />
 
 import type { getServices } from './lib/server/services';
 
-declare namespace App {
-	interface Locals {
-		services: ReturnType<typeof getServices>;
-		locale?: string;
-		/** Cloudflare execution context (Astro 6 @astrojs/cloudflare) */
-		cfContext?: ExecutionContext;
+declare global {
+	namespace App {
+		interface Locals {
+			services: ReturnType<typeof getServices>;
+			locale?: string;
+			/** Cloudflare execution context (Cloudflare adapter) */
+			cfContext?: ExecutionContext;
+		}
 	}
 }
+
+export {};
 
 // Augment when wrangler types are generated
 interface Env {

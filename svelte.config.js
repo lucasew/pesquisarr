@@ -1,6 +1,6 @@
 import { vitePreprocess } from '@astrojs/svelte';
 
-/** @type {import('@astrojs/svelte').Options} */
+/** @type {import('@sveltejs/vite-plugin-svelte').Options} */
 export default {
 	preprocess: vitePreprocess()
 };

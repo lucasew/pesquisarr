@@ -7,16 +7,32 @@ const DICTIONARY_START = 0x64; // 'd'
 const LIST_START = 0x6c; // 'l'
 const END_OF_TYPE = 0x65; // 'e'
 
+type ByteBuffer = {
+	readonly length: number;
+	readonly [index: number]: number;
+	slice(start?: number, end?: number): ByteBuffer;
+	toString(encoding?: string, start?: number, end?: number): string;
+};
+
+type BencodeDict = {
+	[key: string]: unknown;
+	info?: { name?: string; [key: string]: unknown };
+	announce?: unknown;
+	'announce-list'?: unknown;
+	infohashFrom?: number;
+	infohashTo?: number;
+};
+
 /**
  * replaces parseInt(buffer.toString('ascii', start, end)).
  * For strings with less then ~30 charachters, this is actually a lot faster.
  *
- * @param {Buffer} data
- * @param {Number} start
- * @param {Number} end
- * @return {Number} calculated number
+ * @param data
+ * @param start
+ * @param end
+ * @return calculated number
  */
-function getIntFromBuffer(buffer, start, end) {
+function getIntFromBuffer(buffer: ByteBuffer, start: number, end: number): number {
 	let sum = 0;
 	let sign = 1;
 
@@ -53,18 +69,19 @@ function getIntFromBuffer(buffer, start, end) {
 
 /** Per-decode cursor and buffer — not shared across concurrent calls. */
 class Decoder {
-	/**
-	 * @param {Buffer} data
-	 * @param {String|null} encoding
-	 */
-	constructor(data, encoding) {
+	position: number;
+	encoding: string | null;
+	data: ByteBuffer;
+	bytes: number;
+
+	constructor(data: ByteBuffer, encoding?: string | null) {
 		this.position = 0;
 		this.encoding = encoding || null;
 		this.data = data;
 		this.bytes = data.length;
 	}
 
-	next() {
+	next(): unknown {
 		switch (this.data[this.position]) {
 			case DICTIONARY_START:
 				return this.dictionary();
@@ -77,7 +94,7 @@ class Decoder {
 		}
 	}
 
-	find(chr) {
+	find(chr: number): number {
 		let i = this.position;
 		const c = this.data.length;
 		const d = this.data;
@@ -96,19 +113,19 @@ class Decoder {
 		);
 	}
 
-	dictionary() {
+	dictionary(): BencodeDict {
 		this.position++;
 
-		const dict = {};
+		const dict: BencodeDict = {};
 
 		while (this.data[this.position] !== END_OF_TYPE) {
-			const key = this.buffer();
+			const key = String(this.buffer());
 			const from = this.position;
 			dict[key] = this.next();
 			const to = this.position;
-			if (String(key) === 'info') {
-				dict['infohashFrom'] = from;
-				dict['infohashTo'] = to;
+			if (key === 'info') {
+				dict.infohashFrom = from;
+				dict.infohashTo = to;
 			}
 		}
 
@@ -117,10 +134,10 @@ class Decoder {
 		return dict;
 	}
 
-	list() {
+	list(): unknown[] {
 		this.position++;
 
-		const lst = [];
+		const lst: unknown[] = [];
 
 		while (this.data[this.position] !== END_OF_TYPE) {
 			lst.push(this.next());
@@ -131,7 +148,7 @@ class Decoder {
 		return lst;
 	}
 
-	integer() {
+	integer(): number {
 		const end = this.find(END_OF_TYPE);
 		const number = getIntFromBuffer(this.data, this.position + 1, end);
 
@@ -140,7 +157,7 @@ class Decoder {
 		return number;
 	}
 
-	buffer() {
+	buffer(): string | ByteBuffer {
 		let sep = this.find(STRING_DELIM);
 		const length = getIntFromBuffer(this.data, this.position, sep);
 		sep++;
@@ -148,39 +165,44 @@ class Decoder {
 
 		this.position = end;
 
-		return this.encoding
-			? this.data.toString(this.encoding, sep, end)
-			: this.data.slice(sep, end);
+		return this.encoding ? this.data.toString(this.encoding, sep, end) : this.data.slice(sep, end);
 	}
 }
 
 /**
  * Decodes bencoded data.
  *
- * @param  {Buffer} data
- * @param  {Number} start (optional)
- * @param  {Number} end (optional)
- * @param  {String} encoding (optional)
- * @return {Object|Array|Buffer|String|Number}
+ * @param data
+ * @param start (optional)
+ * @param end (optional)
+ * @param encoding (optional)
+ * @return decoded value
  */
-function decode(data, start, end, encoding) {
-	if (data == null || data.length === 0) {
+function decode(
+	data: ArrayBuffer | ByteBuffer,
+	start?: number | string | null,
+	end?: number | string | null,
+	encoding?: string | null
+): BencodeDict | null {
+	if (data == null) {
 		return null;
 	}
 
-	if (typeof start !== 'number' && encoding == null) {
-		encoding = start;
-		start = undefined;
+	const input = data instanceof Uint8Array ? data : new Uint8Array(data);
+	if (input.length === 0) {
+		return null;
 	}
 
-	if (typeof end !== 'number' && encoding == null) {
-		encoding = end;
-		end = undefined;
-	}
+	const resolvedEncoding =
+		encoding ?? (typeof start === 'string' ? start : typeof end === 'string' ? end : null);
+	const startOffset = typeof start === 'number' ? start : undefined;
+	const endOffset = typeof end === 'number' ? end : undefined;
 
-	const buf = !Buffer.isBuffer(data) ? Buffer.from(data) : data.slice(start, end);
+	const buf = !Buffer.isBuffer(data)
+		? Buffer.from(data as ArrayBuffer)
+		: (data as ByteBuffer).slice(startOffset, endOffset);
 
-	return new Decoder(buf, encoding).next();
+	return new Decoder(buf as ByteBuffer, resolvedEncoding).next() as BencodeDict;
 }
 
 export default decode;

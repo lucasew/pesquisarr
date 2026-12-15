@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi, type Mock } from 'vitest';
-import type { AppEvent } from '../app-event';
+import type { AppEvent } from '../../app-event';
 import ScraperService, { isLikelyBencode } from './index';
 import { createMockEvent } from '../test-utils';
 
@@ -12,18 +12,15 @@ type MockServices = {
 	error: { report: Mock };
 };
 
-function mockResponse(opts: {
-	contentType: string;
-	text?: string;
-	buffer?: ArrayBuffer;
-}) {
+function mockResponse(opts: { contentType: string; text?: string; buffer?: ArrayBuffer }) {
 	return {
 		ok: true,
 		headers: {
 			get: (name: string) => (name.toLowerCase() === 'content-type' ? opts.contentType : null)
 		},
 		text: () => Promise.resolve(opts.text ?? ''),
-		arrayBuffer: () => Promise.resolve(opts.buffer ?? new TextEncoder().encode(opts.text ?? '').buffer)
+		arrayBuffer: () =>
+			Promise.resolve(opts.buffer ?? new TextEncoder().encode(opts.text ?? '').buffer)
 	};
 }
 
@@ -80,9 +77,7 @@ describe('ScraperService', () => {
 	describe('fetchTorrentsInSite', () => {
 		it('should extract magnets from HTML', async () => {
 			const html = 'Some html with magnet:?xt=urn:btih:ABC and magnet:?xt=urn:btih:DEF';
-			mocks.http.fetch.mockResolvedValue(
-				mockResponse({ contentType: 'text/html', text: html })
-			);
+			mocks.http.fetch.mockResolvedValue(mockResponse({ contentType: 'text/html', text: html }));
 			mocks.torrent.parseMagnet.mockImplementation((m: string) => ({
 				infoHash: m.split(':').pop(),
 				title: 'test'
@@ -97,8 +92,7 @@ describe('ScraperService', () => {
 		it('should not bencode-decode HTML pages that embed an infohash in the URL', async () => {
 			// Regression for Sentry #666: buffer[0]=60 ('<') when HTML is fed to bencode
 			const hash = '5D41402ABC4B2A76B9719D911017C5924068B73C';
-			const html =
-				`<html><body>magnet:?xt=urn:btih:${hash}&dn=movie</body></html>`;
+			const html = `<html><body>magnet:?xt=urn:btih:${hash}&dn=movie</body></html>`;
 			mocks.http.fetch.mockResolvedValue(
 				mockResponse({ contentType: 'text/html; charset=utf-8', text: html })
 			);
@@ -179,7 +173,7 @@ describe('ScraperService', () => {
 			mocks.search.search.mockResolvedValue([{ link: 'https://site1.com', source: 'Google' }]);
 
 			vi.spyOn(service, 'fetchTorrentsInSite').mockResolvedValue([
-				{ infoHash: 'HASH1', title: 'Title 1' }
+				{ infoHash: 'HASH1', title: 'Title 1', trackers: [] }
 			]);
 
 			const result = await service.getTorrentStreams('tt1234567');
