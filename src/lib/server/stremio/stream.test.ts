@@ -91,12 +91,13 @@ describe('preferEpisodeStreams', () => {
 			{ infoHash: 'X', title: 'Show.1x5.WEB', trackers: [] },
 			{ infoHash: 'Y', title: 'Show.S02E01', trackers: [] }
 		];
-		expect(preferEpisodeStreams(withUnpadded, 1, 5).map((s) => s.infoHash)).toEqual([
-			'X',
-			'Y'
-		]);
+		expect(preferEpisodeStreams(withUnpadded, 1, 5).map((s) => s.infoHash)).toEqual(['X', 'Y']);
 	});
 });
+
+type StreamsBody = {
+	streams: { infoHash: string; title: string; sources?: string[]; trackers?: string[] }[];
+};
 
 describe('handleStremioStream', () => {
 	let event: AppEvent;
@@ -104,9 +105,11 @@ describe('handleStremioStream', () => {
 
 	beforeEach(() => {
 		event = createMockEvent();
-		getTorrentStreams = vi.fn().mockResolvedValue([
-			{ infoHash: 'ABC', title: 't', trackers: ['http://tracker.example/announce'] }
-		]);
+		getTorrentStreams = vi
+			.fn()
+			.mockResolvedValue([
+				{ infoHash: 'ABC', title: 't', trackers: ['http://tracker.example/announce'] }
+			]);
 		event.locals.services = {
 			scraper: { getTorrentStreams }
 		} as unknown as typeof event.locals.services;
@@ -117,7 +120,7 @@ describe('handleStremioStream', () => {
 		const res = await handleStremioStream(event);
 		expect(res.status).toBe(200);
 		expect(getTorrentStreams).toHaveBeenCalledWith('tt0944947');
-		const body = await res.json();
+		const body = (await res.json()) as StreamsBody;
 		expect(body.streams).toHaveLength(1);
 		expect(body.streams[0].sources).toEqual(['tracker:http://tracker.example/announce']);
 		// Internal trackers array is not leaked to the Stremio payload.
@@ -132,8 +135,8 @@ describe('handleStremioStream', () => {
 		event.params = { name: 'tt0944947:1:2.json' };
 		const res = await handleStremioStream(event);
 		expect(getTorrentStreams).toHaveBeenCalledWith('tt0944947');
-		const body = await res.json();
-		expect(body.streams.map((s: TorrentStream) => s.infoHash)).toEqual(['EP', 'PACK']);
+		const body = (await res.json()) as StreamsBody;
+		expect(body.streams.map((s) => s.infoHash)).toEqual(['EP', 'PACK']);
 	});
 
 	it('returns 400 for invalid ids', async () => {

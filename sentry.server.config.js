@@ -14,7 +14,13 @@ Sentry.init({
 	dsn: 'https://9de97d2619224108bd22d5b32502ca76@o4508616651505664.ingest.us.sentry.io/4510840434262016',
 	enabled,
 	// Request URLs/query strings may include search terms; keep PII off by default.
-	sendDefaultPii: false,
+	dataCollection: {
+		userInfo: false,
+		cookies: false,
+		httpHeaders: false,
+		httpBodies: [],
+		urlQueryParams: false
+	},
 	tracesSampleRate: enabled ? 0.2 : 0,
 	...(inWorkerd ? { defaultIntegrations: false } : {})
 });

@@ -37,7 +37,10 @@ export function base32InfoHashToHex(base32: string): string | null {
 	// SHA-1 is 20 bytes; reject if we did not get exactly that
 	if (bytes.length !== 20) return null;
 
-	return bytes.map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+	return bytes
+		.map((b) => b.toString(16).padStart(2, '0'))
+		.join('')
+		.toUpperCase();
 }
 
 /** Normalize btih to 40-char uppercase hex (accepts hex or Base32). */
@@ -160,7 +163,9 @@ export function trackersFromTorrentMeta(meta: {
 }
 
 /** Rebuild a magnet from a parsed stream (infohash, display name, trackers). */
-export function buildMagnetLink(stream: Pick<TorrentStream, 'infoHash' | 'title' | 'trackers'>): string {
+export function buildMagnetLink(
+	stream: Pick<TorrentStream, 'infoHash' | 'title' | 'trackers'>
+): string {
 	let magnet = `magnet:?xt=urn:btih:${stream.infoHash}`;
 	if (stream.title) {
 		magnet += `&dn=${encodeURIComponent(stream.title)}`;
@@ -175,7 +180,9 @@ export default class TorrentService extends BaseService {
 	async decodeTorrent(torrent: ArrayBuffer): Promise<TorrentStream | null> {
 		try {
 			const unbencode = decodeBencode(torrent, null, null, 'utf8');
+			if (!unbencode) return null;
 			const { infohashFrom, infohashTo } = unbencode;
+			if (infohashFrom === undefined || infohashTo === undefined) return null;
 			const bufSlice = torrent.slice(infohashFrom, infohashTo);
 			const digest = await crypto.subtle.digest({ name: 'SHA-1' }, bufSlice);
 			const hexDigest = [...new Uint8Array(digest)]

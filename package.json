@@ -12,20 +12,20 @@
 		"test:unit": "vitest",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
-		"dev:cf": "SENTRY_DISABLED=1 astro build && wrangler dev",
-		"preview:cf": "wrangler dev"
+		"dev:cf": "SENTRY_DISABLED=1 astro build && astro preview",
+		"preview:cf": "astro preview"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^13.7.0",
-		"@astrojs/node": "^10.1.4",
-		"@astrojs/svelte": "^8.1.2",
+		"@astrojs/cloudflare": "^15.0.0",
+		"@astrojs/node": "^11.0.0",
+		"@astrojs/svelte": "^9.0.0",
 		"@cfworker/json-schema": "^4.1.6",
 		"@modelcontextprotocol/sdk": "^1.32.2",
 		"@sentry/astro": "^11.0.0",
 		"@sentry/cloudflare": "^11.0.0",
 		"@tailwindcss/postcss": "^4.2.1",
 		"@types/dompurify": "^3.2.0",
-		"astro": "^6.4.8",
+		"astro": "^7.5.1",
 		"dompurify": "^3.3.1",
 		"he": "^1.2.0",
 		"linkedom": "^0.18.12",
@@ -35,6 +35,7 @@
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
 		"@cloudflare/workers-types": "^5.0.0",
 		"@eslint/js": "^9.39.3",
 		"@inlang/paraglide-js": "2.23.0",
@@ -42,6 +43,7 @@
 		"@typescript-eslint/eslint-plugin": "^8.56.1",
 		"@typescript-eslint/parser": "^8.56.1",
 		"autoprefixer": "^10.4.27",
+		"cf": "^1.1.0",
 		"daisyui": "^5.5.19",
 		"eslint": "^9.39.3",
 		"eslint-config-prettier": "^10.1.8",
@@ -54,9 +56,8 @@
 		"tailwindcss": "^4.2.1",
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.56.1",
-		"vite": "^7.3.1",
-		"vitest": "^4.0.18",
-		"wrangler": "^4.69.0"
+		"vite": "^8.4.2",
+		"vitest": "^4.0.18"
 	},
 	"overrides": {
 		"rollup": "npm:@rollup/wasm-node@4.62.2"
