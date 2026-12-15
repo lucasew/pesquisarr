@@ -39,6 +39,26 @@ curl -s http://localhost:4321/api/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
+## Cloudflare Workers
+
+`@astrojs/cloudflare` v15 builds with the Cloudflare Vite plugin and writes Build Output to `.cloudflare/output/v1/`. Wrangler cannot deploy that directory, so Workers Builds must use the `cf` commands:
+
+| Setting         | Command                    |
+| --------------- | -------------------------- |
+| Build command   | `npx cf build`             |
+| Deploy command  | `npx cf deploy --prebuilt` |
+| Preview command | `npx cf previews deploy`   |
+
+To upload a version without deploying it, use `npx cf workers versions create --prebuilt` instead of the deploy command.
+
+Workers Builds stores these settings outside the repository (Workers & Pages > your Worker > Settings > Builds, or the Cloudflare API). After authenticating the CLI, update the `pesquisarr` Worker with:
+
+```bash
+npx cf builds workers edit pesquisarr   --production-settings-build-command "npx cf build"   --production-settings-deploy-command "npx cf deploy --prebuilt"   --previews-base-config-build-command "npx cf build"   --previews-base-config-deploy-command "npx cf previews deploy"   --patch-existing-previews true
+```
+
+Workers still using the legacy non-production trigger need `npx cf builds workers migrate-to-previews pesquisarr --deploy-command "npx cf previews deploy"` first.
+
 ## Desktop window
 
 ```bash
