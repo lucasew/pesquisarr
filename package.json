@@ -12,11 +12,11 @@
 		"test:unit": "vitest",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
-		"dev:cf": "SENTRY_DISABLED=1 astro build && astro preview",
-		"preview:cf": "astro preview"
+		"dev:cf": "SENTRY_DISABLED=1 astro build && wrangler dev",
+		"preview:cf": "wrangler dev"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^15.0.0",
+		"@astrojs/cloudflare": "^14.4.11",
 		"@astrojs/node": "^11.0.0",
 		"@astrojs/svelte": "^9.0.0",
 		"@cfworker/json-schema": "^4.1.6",
@@ -43,7 +43,6 @@
 		"@typescript-eslint/eslint-plugin": "^8.56.1",
 		"@typescript-eslint/parser": "^8.56.1",
 		"autoprefixer": "^10.4.27",
-		"cf": "^1.1.0",
 		"daisyui": "^5.5.19",
 		"eslint": "^9.39.3",
 		"eslint-config-prettier": "^10.1.8",
@@ -57,7 +56,8 @@
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.56.1",
 		"vite": "^8.4.2",
-		"vitest": "^4.0.18"
+		"vitest": "^4.0.18",
+		"wrangler": "^4.173.1"
 	},
 	"overrides": {
 		"rollup": "npm:@rollup/wasm-node@4.62.2"
