@@ -1,4 +1,4 @@
-import he from 'he';
+import { decode, encode } from 'he';
 import BaseService from '../base';
 import decodeBencode from './bencode_decode';
 
@@ -62,7 +62,7 @@ export function normalizeInfoHash(raw: string): string | null {
  * so param boundaries match a real magnet URI.
  */
 export function normalizeMagnetLink(link: string): string {
-	return he.decode(link.trim());
+	return decode(link.trim());
 }
 
 function extractXt(link: string): string | null {
@@ -190,7 +190,7 @@ export default class TorrentService extends BaseService {
 				.join('')
 				.toUpperCase();
 
-			const title = he.encode(unbencode.info?.name || 'Unknown Torrent');
+			const title = encode(unbencode.info?.name || 'Unknown Torrent');
 
 			return {
 				infoHash: hexDigest,
@@ -211,7 +211,7 @@ export default class TorrentService extends BaseService {
 			const infoHash = normalizeInfoHash(rawHash);
 			if (!infoHash) return null;
 			// Encode for HTML/JSON consumers; input entities were already normalized above.
-			const title = he.encode(extractDn(magnet));
+			const title = encode(extractDn(magnet));
 			return { infoHash, title, trackers: extractTrackers(magnet) };
 		} catch (e) {
 			this.services.error.report(e, { link, message: 'URL parsing failed in parseMagnet' });
