@@ -1,10 +1,9 @@
 {
 	"extends": "astro/tsconfigs/strict",
 	"compilerOptions": {
-		"baseUrl": ".",
 		"paths": {
-			"@/*": ["src/*"],
-			"$lib/*": ["src/lib/*"]
+			"@/*": ["./src/*"],
+			"$lib/*": ["./src/lib/*"]
 		},
 		"allowJs": true,
 		"checkJs": true,
@@ -17,5 +16,11 @@
 		"types": ["@cloudflare/workers-types"]
 	},
 	"include": [".astro/types.d.ts", "**/*"],
-	"exclude": ["dist", "build", "node_modules", "cmd/pesquisarr/embed", "src/lib/paraglide"]
+	"exclude": ["dist", "build", "node_modules", "cmd/pesquisarr/embed", "src/lib/paraglide"],
+	"contentMappers": [
+		{
+			"package": "@astrojs/ts-content-mapper",
+			"extensions": [".astro"]
+		}
+	]
 }
