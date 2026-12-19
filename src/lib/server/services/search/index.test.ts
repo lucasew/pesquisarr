@@ -53,7 +53,7 @@ describe('SearchService.scrapeResults / searchAndScrape', () => {
 			error: { report: vi.fn(), warn: vi.fn() }
 		};
 		mockEvent.locals.services = {
-			...((mockEvent.locals.services as object) ?? {}),
+			...(mockEvent.locals.services as object),
 			...mocks
 		} as unknown as typeof mockEvent.locals.services;
 		service = new SearchService(mockEvent);

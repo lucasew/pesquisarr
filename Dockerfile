@@ -2,7 +2,7 @@ FROM node:lts-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY project.inlang ./project.inlang
-RUN npm ci
+RUN npm ci --legacy-peer-deps
 COPY . .
 ENV ASTRO_ADAPTER=node
 RUN npx astro telemetry disable && npm run build

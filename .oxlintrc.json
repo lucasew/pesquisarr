@@ -1,0 +1,18 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"ignorePatterns": [
+		"*.cjs",
+		".github/**",
+		".astro/**",
+		".cloudflare/**",
+		"build/**",
+		"dist/**",
+		"patches/**",
+		"project.inlang/**",
+		"public/**",
+		"static/**",
+		"src/lib/paraglide/**",
+		"cmd/pesquisarr/embed/**",
+		"cmd/pesquisarr/worker/**"
+	]
+}
