@@ -8,18 +8,20 @@
 		"build": "astro build",
 		"postinstall": "patch-package && paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide",
 		"preview": "astro preview",
-		"check": "astro check",
+		"check": "tsc --noEmit --runExternalCode",
 		"test:unit": "vitest",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"dev:cf": "SENTRY_DISABLED=1 astro build && wrangler dev",
-		"preview:cf": "wrangler dev"
+		"preview:cf": "wrangler dev",
+		"precheck": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --emit-ts-declarations"
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^14.4.11",
 		"@astrojs/node": "^11.0.0",
 		"@astrojs/svelte": "^9.0.0",
 		"@cfworker/json-schema": "^4.1.6",
+		"@lucide/svelte": "^1.94.0",
 		"@modelcontextprotocol/sdk": "^1.32.2",
 		"@sentry/astro": "^11.0.0",
 		"@sentry/cloudflare": "^11.0.0",
@@ -29,13 +31,12 @@
 		"dompurify": "^3.3.1",
 		"he": "^2.0.0",
 		"linkedom": "^0.18.12",
-		"lucide-svelte": "^0.562.0",
 		"patch-package": "^8.0.1",
 		"svelte": "^5.53.6",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@astrojs/check": "^0.9.12",
+		"@astrojs/ts-content-mapper": "^0.2.1",
 		"@cloudflare/workers-types": "^5.0.0",
 		"@eslint/js": "^9.39.3",
 		"@inlang/paraglide-js": "2.23.0",
@@ -53,8 +54,9 @@
 		"prettier-plugin-astro": "^0.14.1",
 		"prettier-plugin-svelte": "^3.5.0",
 		"tailwindcss": "^4.2.1",
-		"typescript": "^5.9.3",
+		"typescript": "^7.0.0",
 		"typescript-eslint": "^8.56.1",
+		"typescript6": "npm:typescript@6.0.3",
 		"vite": "^8.4.2",
 		"vitest": "^5.0.0",
 		"wrangler": "^4.173.1"

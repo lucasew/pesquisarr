@@ -1,3 +1,4 @@
+import './scripts/eslint-ts6.mjs';
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import svelte from 'eslint-plugin-svelte';
