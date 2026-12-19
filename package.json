@@ -21,7 +21,7 @@
 		"@astrojs/svelte": "^9.0.0",
 		"@cfworker/json-schema": "^4.1.6",
 		"@modelcontextprotocol/sdk": "^1.32.2",
-		"@sentry/astro": "^11.0.0",
+		"@sentry/astro": "^11.27.0",
 		"@sentry/cloudflare": "^11.0.0",
 		"@tailwindcss/postcss": "^4.2.1",
 		"@types/dompurify": "^3.2.0",
