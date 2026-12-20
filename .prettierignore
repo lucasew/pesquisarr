@@ -16,6 +16,7 @@ src/lib/paraglide/
 
 project.inlang/.meta.json
 project.inlang/README.md
+project.inlang/cache/
 src/app.d.ts
 
 cmd/pesquisarr/embed
