@@ -14,7 +14,7 @@
 		{
 			"automerge": true,
 			"ignoreTests": true,
-			"matchPackageNames": ["@cloudflare/workers-types", "@cloudflare/workerd-linux-64", "wrangler"]
+			"matchPackageNames": ["@cloudflare/workers-types", "@cloudflare/workerd-linux-64", "cf"]
 		},
 		{
 			"automerge": true,

@@ -15,7 +15,7 @@ declare global {
 
 export {};
 
-// Augment when wrangler types are generated
+// Augment when Cloudflare Worker types are generated (`cf workers types`)
 interface Env {
 	[key: string]: unknown;
 }

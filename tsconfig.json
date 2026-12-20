@@ -16,6 +16,13 @@
 		"strict": true,
 		"types": ["@cloudflare/workers-types"]
 	},
-	"include": [".astro/types.d.ts", "**/*"],
-	"exclude": ["dist", "build", "node_modules", "cmd/pesquisarr/embed", "src/lib/paraglide"]
+	"include": [".astro/types.d.ts", "**/*", "./.cloudflare/types/index.d.ts"],
+	"exclude": [
+		"dist",
+		"build",
+		"node_modules",
+		"cmd/pesquisarr/embed",
+		"cmd/pesquisarr/worker",
+		"src/lib/paraglide"
+	]
 }

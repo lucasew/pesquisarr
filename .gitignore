@@ -22,3 +22,8 @@ bun.lockb
 
 # Assembled Cloudflare worker before orvalho bundling
 /cmd/pesquisarr/worker
+
+worker-configuration.d.ts
+
+.dev.vars*
+!.dev.vars.example

@@ -22,15 +22,16 @@ description = "Astro Cloudflare build bundled into cmd/pesquisarr/embed for orva
 run = """
 set -euo pipefail
 SENTRY_DISABLED=1 npm run build
+build_output=".cloudflare/output/v1/workers/default"
 rm -rf cmd/pesquisarr/worker
 mkdir -p cmd/pesquisarr/worker/assets
-if [ ! -d dist/server ]; then
-  echo "missing dist/server" >&2
+if [ ! -d "$build_output/bundle" ]; then
+  echo "missing $build_output/bundle" >&2
   exit 1
 fi
-cp -a dist/server/. cmd/pesquisarr/worker/
-if [ -d dist/client ]; then
-  cp -a dist/client/. cmd/pesquisarr/worker/assets/
+cp -a "$build_output/bundle/." cmd/pesquisarr/worker/
+if [ -d "$build_output/assets" ]; then
+  cp -a "$build_output/assets/." cmd/pesquisarr/worker/assets/
 fi
 if [ ! -f cmd/pesquisarr/worker/entry.mjs ]; then
   echo "missing cmd/pesquisarr/worker/entry.mjs" >&2
