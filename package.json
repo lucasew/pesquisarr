@@ -60,6 +60,6 @@
 		"wrangler": "^4.173.1"
 	},
 	"overrides": {
-		"rollup": "npm:@rollup/wasm-node@4.62.2"
+		"rollup": "npm:@rollup/wasm-node@4.71.1"
 	}
 }
