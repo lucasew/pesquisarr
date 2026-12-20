@@ -12,6 +12,7 @@ node_modules
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .cloudflare
+project.inlang/cache/
 result
 dev_server.log
 bun.lock
