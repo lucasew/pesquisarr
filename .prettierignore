@@ -12,7 +12,8 @@ pnpm-lock.yaml
 package-lock.json
 yarn.lock
 src/lib/paraglide/
-.jules/
+.jules
+.cloudflare/
 
 project.inlang/.meta.json
 project.inlang/README.md
