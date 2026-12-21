@@ -6,7 +6,7 @@ Dockerfile
 README.md
 .npmrc
 .prettierrc
-.eslintrc.cjs
+.oxlintrc.json
 .graphqlrc
 .editorconfig
 .svelte-kit

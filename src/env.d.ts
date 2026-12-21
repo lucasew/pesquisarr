@@ -13,8 +13,6 @@ declare global {
 	}
 }
 
-export {};
-
 // Augment when wrangler types are generated
 interface Env {
 	[key: string]: unknown;
