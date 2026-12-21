@@ -1,0 +1,42 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "unicorn", "oxc"],
+	"env": {
+		"browser": true,
+		"node": true,
+		"es2024": true
+	},
+	"categories": {
+		"correctness": "error",
+		"suspicious": "warn"
+	},
+	"ignorePatterns": [
+		"*.cjs",
+		".github",
+		"patches",
+		"project.inlang",
+		"static",
+		"public",
+		"build",
+		"dist",
+		".astro",
+		".cloudflare",
+		"src/lib/paraglide",
+		"cmd/pesquisarr/embed",
+		"cmd/pesquisarr/worker"
+	],
+	"overrides": [
+		{
+			"files": ["**/*.test.ts", "**/*.spec.ts"],
+			"env": { "vitest": true }
+		},
+		{
+			"files": ["**/*.svelte"],
+			"env": { "svelte": true }
+		},
+		{
+			"files": ["**/*.astro"],
+			"env": { "astro": true }
+		}
+	]
+}

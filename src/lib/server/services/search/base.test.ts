@@ -89,7 +89,7 @@ describe('SearchBaseService.search', () => {
 		`);
 
 		const results = await service.search('q');
-		expect(results.map((r) => r.link).sort()).toEqual([
+		expect(results.map((r) => r.link).toSorted()).toEqual([
 			'https://other.example/ok',
 			'https://site.example/path/%ZZ'
 		]);

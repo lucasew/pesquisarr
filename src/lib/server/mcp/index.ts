@@ -255,7 +255,7 @@ export function createMcpServer(services: Services): McpServer {
 						services.imdb.healthCheck(),
 						services.error.healthCheck()
 					])
-				: await Promise.all([services.error.healthCheck()]);
+				: [await services.error.healthCheck()];
 			return textResult({
 				ok: checks.every((check) => check.ok),
 				deep: Boolean(deep),

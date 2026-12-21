@@ -40,7 +40,7 @@ export default class RankService extends BaseService {
 	rank(links: string[]): string[] {
 		return links
 			.filter((link) => !this.isIgnored(link))
-			.sort((a, b) => {
+			.toSorted((a, b) => {
 				const sa = rankScore(a);
 				const sb = rankScore(b);
 				for (let i = 0; i < sa.length; i++) {
