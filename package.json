@@ -16,7 +16,7 @@
 		"preview:cf": "wrangler dev"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^14.4.11",
+		"@astrojs/cloudflare": "^15.0.0",
 		"@astrojs/node": "^11.0.0",
 		"@astrojs/svelte": "^9.0.0",
 		"@cfworker/json-schema": "^4.1.6",
